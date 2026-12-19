@@ -1,0 +1,10 @@
+Subject: Regarding the $job_title role at $company
+Hi $recruiter_name,
+
+I saw your posting for $job_title ($location): $job_url
+We may have a suitable consultant. May I share their profile?
+
+If you prefer not to hear from us, just reply and we will not contact you again.
+
+Regards,
+[Your name, company and phone]

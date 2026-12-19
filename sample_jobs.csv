@@ -1,0 +1,13 @@
+job_title,company,location,country,hours_ago,job_url,keywords,recruiter_name,recruiter_email
+Java Developer C2C,Northstar Tech,"Austin, TX",US,2,https://example.com/jobs/northstar,C2C,Asha Rao,asha@northstar.example.com
+Senior Java Developer,BlueOak Systems,"Dallas, TX",US,5,https://example.com/jobs/blueoak,Java Developer C2C,Mark Lee,mark@blueoak.example.com
+Bench Sales Recruiter,Crestline Staffing,"Edison, NJ",US,8,https://example.com/jobs/crestline,Bench Sales,Priya Shah,priya@crestline.example.com
+IT Sales Executive,Harbor Digital,"Chicago, IL",US,10,https://example.com/jobs/harbor,Sales Full-Time,Daniel Cruz,daniel@harbor.example.com
+Data Analyst (W2),Summit Analytics,"Atlanta, GA",US,12,https://example.com/jobs/summit,W2,Nina Patel,nina@summit.example.com
+Full-Time Python Engineer,Cedar Labs,"Seattle, WA",US,15,https://example.com/jobs/cedar,Full-Time,Omar Ali,omar@cedar.example.com
+Consultant Hotlist,Vertex Talent,"Irving, TX",US,3,https://example.com/jobs/vertex,Hotlist Bench,Sara Kim,sara@vertex.example.com
+Java Full Stack Developer,Maple Softworks,Remote,US,20,https://example.com/jobs/maple,Java Developer C2C W2,John Miller,john@maple.example.com
+DevOps Engineer C2C,Ironwood IT,"Charlotte, NC",US,40,https://example.com/jobs/ironwood,C2C,Meera Nair,meera@ironwood.example.com
+QA Engineer W2,Lakeview Corp,"Denver, CO",US,72,https://example.com/jobs/lakeview,W2,Paul Adams,paul@lakeview.example.com
+Java Developer C2C,Northwind Canada,Toronto,CA,4,https://example.com/jobs/northwind,C2C,Liam Roy,liam@northwind.example.com
+Java Developer C2C,Northstar Tech,"Austin, TX",US,2,https://example.com/jobs/northstar,C2C,Asha Rao,asha@northstar.example.com
