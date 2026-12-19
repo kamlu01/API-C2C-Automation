@@ -1,0 +1,86 @@
+# API C2C Automation System
+
+I built this as an internship project to see how a staffing team could cut down the repetitive part of finding C2C/W2 job posts and contacting recruiters. It's a Streamlit dashboard backed by SQLite.
+
+It works with a sample CSV out of the box, or with a job API if you have access to one. It does not log in to or scrape LinkedIn.
+
+## What it does
+
+- Search jobs by keyword: Java Developer C2C, Bench, Sales, W2, Full-Time, Hotlist, or anything you type
+- Filter to US jobs posted in the last 24 hours and drop duplicates
+- Keep recruiter name, email, company, job title, URL, location and date in one table
+- Write an email from a template, preview and edit it, then send it only after you tick an approval box
+- Track every email (Sent, Simulated, Failed) and see totals on the dashboard and reports page
+
+## Screenshots
+
+(add 2 or 3 screenshots here)
+
+## How to run it
+
+You need Python 3.10 or newer.
+
+```bash
+git clone https://github.com/kamlu01/API-C2C-Automation.git
+cd API-C2C-Automation
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+On Windows, if `streamlit` isn't recognized, use this instead:
+
+```bash
+.\venv\Scripts\python.exe -m streamlit run app.py
+```
+
+The app opens at http://localhost:8501. It runs without any credentials.
+
+## Sample data
+
+`data/sample_jobs.csv` has 12 made-up jobs and recruiters. None of them are real. Two rows are on purpose: one duplicate and one Canadian job, so you can see the filters working.
+
+Try it: search `Java Developer C2C` with the 24-hour filter on. You should get 3 jobs.
+
+## Using real credentials (optional)
+
+Copy `.env.example` to `.env` and fill in what you have:
+
+- `JOB_API_URL` and `JOB_API_KEY` for a job API. You will probably need to edit `fetch_api()` in `job_search.py` to match your provider's response format.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` for email. Careful: once these are filled in, emails really are sent.
+
+`.env` is in `.gitignore`, so passwords never get committed.
+
+## How the emails are kept safe
+
+- Nothing sends without the approval checkbox
+- One email per recruiter per job
+- A daily limit (`DAILY_EMAIL_LIMIT`, default 20)
+- With no SMTP settings, emails are only simulated
+
+## Project files
+
+| File | Purpose |
+|---|---|
+| `app.py` | Streamlit pages |
+| `job_search.py` | Loads the CSV or calls the API |
+| `data_filter.py` | Keyword, US, 24-hour and duplicate filters |
+| `recruiter_extraction.py` | Saves jobs and recruiters to the database |
+| `email_sender.py` | Template, validation, sending |
+| `database.py` | SQLite tables |
+| `config.py` | Reads settings from `.env` |
+
+## Known limitations
+
+- Recruiters are linked to jobs by company name, so two recruiters at the same company can get mixed up. A proper job-to-recruiter ID would fix this.
+- The API part is a template, not tested against a real provider.
+- There is no login, so it's meant for one user on one machine.
+
+## Ideas for later
+
+Excel export, an opt-out list, recruiter analytics, more job APIs.
+
+## Author
+
+Kamlesh, MCA student. Made for learning purposes.
